@@ -1,5 +1,3 @@
-import Link from "next/link";
-
 export const metadata = {
   title: "New Year Offers | TS Digital Solution",
 };
@@ -23,7 +21,6 @@ export default function GiftAndOfferPage() {
   return (
     <main className="offerPage">
       <section className="offerPageInner">
-        <Link className="offerHomeLink" href="/">Go to Home</Link>
         <p className="offerEyebrow">New Year 2027</p>
         <h1>New Year Offers for Your Business</h1>
         <p className="offerIntro">

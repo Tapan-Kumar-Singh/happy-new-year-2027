@@ -219,19 +219,6 @@ export default function NewYear({ name = "Valued Client" }) {
       </div>
 
       <section className={`scene ${night ? "on" : ""} ${offers ? "offers-on" : ""} ${greetingAccepted ? "greeting-accepted" : ""}`}>
-        {greetingAccepted && (
-          <a className="goHome" href="/" aria-label="Go to Home">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M3 10.8 12 3l9 7.8v9.7a1.5 1.5 0 0 1-1.5 1.5H15v-7H9v7H4.5A1.5 1.5 0 0 1 3 20.5v-9.7Z" />
-            </svg>
-            <span>Go to Home</span>
-          </a>
-        )}
-        {greetingAccepted && (
-          <a className="businessOfferFloating" href="/gift-and-offer">
-            Explore Newyear offer for your business
-          </a>
-        )}
         <div className="brand" aria-hidden={offers || greetingAccepted}>
           <span className="medal"><img src="/stk-coding-icon.png" alt="TS Digital Solution" /></span>
           <span className="brandName">TS Digital Solution</span>

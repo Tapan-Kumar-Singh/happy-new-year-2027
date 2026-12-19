@@ -545,6 +545,80 @@ h1 { font-family: var(--font-display); font-weight: 600; max-width: 18ch; margin
 .brandName { font-family: var(--font-display); font-weight: 600; font-size: .95rem; letter-spacing: .04em; color: #fff2c3; }
 
 /* Sender home page */
+body { margin: 0; }
+.appContent { padding-top: 52px; padding-bottom: 68px; }
+.globalOfferStrip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 52px;
+  padding: 8px 18px;
+  background: linear-gradient(90deg, #c99029, #ffe39a 48%, #c99029);
+  color: #24180a;
+  box-sizing: border-box;
+  box-shadow: 0 8px 24px rgba(0,0,0,.35);
+  text-align: center;
+}
+.globalOfferStrip p { margin: 0; font: 800 clamp(.78rem, 2.5vw, 1rem)/1.25 var(--font-body), system-ui, sans-serif; }
+.globalOfferStrip strong { white-space: nowrap; }
+.globalHomeLink {
+  flex: none;
+  padding: 7px 15px;
+  border: 1px solid #fff8dc;
+  border-radius: 999px;
+  background: #24180a;
+  color: #ffe39a;
+  font: 800 .82rem var(--font-body), system-ui, sans-serif;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(36,24,10,.22);
+}
+.globalOfferStrip > a:last-child {
+  flex: none;
+  padding: 7px 15px;
+  border: 1px solid #ff7777;
+  border-radius: 999px;
+  background: #dc2929;
+  color: #fff;
+  font: 800 .82rem var(--font-body), system-ui, sans-serif;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(130,0,0,.28);
+}
+@media (max-width: 540px) {
+  .globalOfferStrip { gap: 6px; padding: 7px 8px; }
+  .globalOfferStrip p { max-width: 150px; }
+  .globalHomeLink, .globalOfferStrip > a:last-child { padding: 7px 9px; font-size: .72rem; }
+}
+.globalOfferFooter {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.globalOfferFooter a {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 16px;
+  border: 1px solid rgba(255,224,138,.8);
+  border-radius: 999px;
+  background: rgba(7,9,29,.94);
+  color: #ffe39a;
+  font: 800 .88rem var(--font-body), system-ui, sans-serif;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(0,0,0,.35);
+  backdrop-filter: blur(8px);
+}
 .home { position: relative; min-height: 100dvh; background: var(--night-top); overflow-x: hidden; }
 .home .sky { transform: none; }
 .homeOfferStrip {

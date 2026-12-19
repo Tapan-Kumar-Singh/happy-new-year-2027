@@ -47,11 +47,6 @@ export default function SenderHome() {
     <main className="home">
       <div className="sky on" aria-hidden="true"><Backdrop /></div>
 
-      <aside className="homeOfferStrip" aria-label="Wish sender offer">
-        <p>Create Wish Sender for Your Business <strong>₹499</strong></p>
-        <a href="https://wa.me/7978166025" target="_blank" rel="noopener noreferrer">Contact</a>
-      </aside>
-
       <section className="homeScene">
         <div className="homeBrand">
           <span className="medal"><img src="/stk-coding-icon.png" alt="TS Digital Solution" /></span>
@@ -100,18 +95,7 @@ export default function SenderHome() {
             </div>
           </div>
         )}
-
       </section>
-      <footer className="homeFooter">
-        <a href="/gift-and-offer">
-          <svg className="giftOfferIcon" viewBox="0 0 24 24" aria-hidden="true">
-            <path className="giftOfferBox" d="M3 9h18v12H3z" />
-            <path className="giftOfferRibbon" d="M11 9h2v12h-2zM3 12h18v2H3z" />
-            <path className="giftOfferBow" d="M12 9H8.7C6.7 9 5.5 7.8 5.5 6.5S6.5 4.5 7.7 4.5c2 0 3.5 2.1 4.3 4.5Zm0 0h3.3c2 0 3.2-1.2 3.2-2.5S17.5 4.5 16.3 4.5c-2 0-3.5 2.1-4.3 4.5Z" />
-          </svg>
-          <span>Explore Newyear offer</span>
-        </a>
-      </footer>
     </main>
   );
 }

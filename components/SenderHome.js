@@ -49,7 +49,7 @@ export default function SenderHome() {
 
       <section className="homeScene">
         <div className="homeBrand">
-          <span className="medal"><img src="/stk-coding-icon.png" alt="TS Digital Solution" /></span>
+          <span className="medal"><img src="/stk-coding-icon.png" alt="STK Coding" /></span>
           <p>{BUSINESS.name}</p>
         </div>
 

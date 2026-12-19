@@ -74,24 +74,91 @@ async function downloadGreetingPdf(clientName) {
   ctx.fillText("prosperity and success in the year ahead.", 637, 1382);
   ctx.fillStyle = "#ffe08a";
   ctx.font = "italic 30px Georgia, serif";
-  ctx.fillText("With warm wishes, TS Digital Solution", 637, 1485);
-  ctx.fillStyle = "#101735";
-  ctx.fillRect(80, 1650, 1115, 75);
-  ctx.strokeStyle = "#5d5270";
-  ctx.lineWidth = 2;
-  ctx.strokeRect(80, 1650, 1115, 75);
-  ctx.fillStyle = "#f7f4ee";
-  ctx.fillRect(98, 1660, 155, 55);
-  const logoScale = Math.min(140 / logo.width, 44 / logo.height);
+  ctx.fillText("With warm wishes, STK Coding", 637, 1485);
+  // ───────── Royal footer ─────────
+  const goldGrad = (x0, x1) => {
+    const g = ctx.createLinearGradient(x0, 0, x1, 0);
+    g.addColorStop(0, "#b8861b"); g.addColorStop(0.28, "#ffe9a8"); g.addColorStop(0.5, "#f6c453");
+    g.addColorStop(0.72, "#ffe9a8"); g.addColorStop(1, "#b8861b");
+    return g;
+  };
+  const roundRect = (x, y, w, h, r) => {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  };
+  const diamond = (cx, cy, r) => {
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - r); ctx.lineTo(cx + r, cy); ctx.lineTo(cx, cy + r); ctx.lineTo(cx - r, cy);
+    ctx.closePath();
+  };
+  ctx.save();
+
+  // 1) Ornamental divider: fading gold lines with a centre jewel
+  const dividerY = 1520;
+  [[110, 600, 0], [675, 1165, 1]].forEach(([x0, x1, flip]) => {
+    const g = ctx.createLinearGradient(x0, 0, x1, 0);
+    g.addColorStop(flip ? 1 : 0, "rgba(242,198,92,0)");
+    g.addColorStop(flip ? 0 : 1, "rgba(242,198,92,1)");
+    ctx.strokeStyle = g; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(x0, dividerY); ctx.lineTo(x1, dividerY); ctx.stroke();
+  });
+  ctx.fillStyle = "#f6c453"; diamond(637, dividerY, 11); ctx.fill();
+  ctx.fillStyle = "#090d2a"; diamond(637, dividerY, 5); ctx.fill();
+  ctx.fillStyle = "#ffe9a8"; diamond(590, dividerY, 4); ctx.fill(); diamond(684, dividerY, 4); ctx.fill();
+
+  // 2) Main panel
+  const px = 100, py = 1544, pw = 1075, ph = 142;
+  const panelFill = ctx.createLinearGradient(0, py, 0, py + ph);
+  panelFill.addColorStop(0, "#1b2260"); panelFill.addColorStop(1, "#0b0f33");
+  ctx.shadowColor = "rgba(0,0,0,0.55)"; ctx.shadowBlur = 24; ctx.shadowOffsetY = 8;
+  roundRect(px, py, pw, ph, 20); ctx.fillStyle = panelFill; ctx.fill();
+  ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+  const glow = ctx.createRadialGradient(637, py, 10, 637, py, 560);
+  glow.addColorStop(0, "rgba(246,196,83,0.20)"); glow.addColorStop(1, "rgba(246,196,83,0)");
+  roundRect(px, py, pw, ph, 20); ctx.fillStyle = glow; ctx.fill();
+  roundRect(px, py, pw, ph, 20); ctx.strokeStyle = goldGrad(px, px + pw); ctx.lineWidth = 3; ctx.stroke();
+  roundRect(px + 8, py + 8, pw - 16, ph - 16, 14); ctx.strokeStyle = "rgba(242,198,92,0.35)"; ctx.lineWidth = 1.2; ctx.stroke();
+  // jewels on the four corners
+  ctx.fillStyle = "#ffe9a8";
+  [[px, py], [px + pw, py], [px, py + ph], [px + pw, py + ph]].forEach(([x, y]) => { diamond(x, y, 8); ctx.fill(); });
+  ctx.fillStyle = "#090d2a";
+  [[px, py], [px + pw, py], [px, py + ph], [px + pw, py + ph]].forEach(([x, y]) => { diamond(x, y, 3); ctx.fill(); });
+
+  // 3) Logo plaque
+  const lx = 128, ly = py + 24, lw = 212, lh = ph - 48;
+  const plaque = ctx.createLinearGradient(0, ly, 0, ly + lh);
+  plaque.addColorStop(0, "#fffdf6"); plaque.addColorStop(1, "#efe6d0");
+  roundRect(lx, ly, lw, lh, 14); ctx.fillStyle = plaque; ctx.fill();
+  roundRect(lx, ly, lw, lh, 14); ctx.strokeStyle = goldGrad(lx, lx + lw); ctx.lineWidth = 3; ctx.stroke();
+  const logoScale = Math.min((lw - 36) / logo.width, (lh - 24) / logo.height);
   const logoWidth = logo.width * logoScale;
   const logoHeight = logo.height * logoScale;
-  ctx.drawImage(logo, 105 + (140 - logoWidth) / 2, 1665 + (44 - logoHeight) / 2, logoWidth, logoHeight);
-  ctx.strokeStyle = "#f2c65c";
-  ctx.lineWidth = 3;
-  ctx.beginPath();
-  ctx.moveTo(275, 1660);
-  ctx.lineTo(275, 1715);
-  ctx.stroke();
+  ctx.drawImage(logo, lx + (lw - logoWidth) / 2, ly + (lh - logoHeight) / 2, logoWidth, logoHeight);
+
+  // 4) Vertical divider with jewel
+  const dx = 372;
+  const vg = ctx.createLinearGradient(0, py + 18, 0, py + ph - 18);
+  vg.addColorStop(0, "rgba(242,198,92,0)"); vg.addColorStop(0.5, "rgba(242,198,92,1)"); vg.addColorStop(1, "rgba(242,198,92,0)");
+  ctx.strokeStyle = vg; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(dx, py + 18); ctx.lineTo(dx, py + ph - 18); ctx.stroke();
+  ctx.fillStyle = "#f6c453"; diamond(dx, py + ph / 2, 6); ctx.fill();
+
+  // 5) "OUR SERVICES" heading with flanking lines
+  const areaX = 396, areaW = 756, areaCx = areaX + areaW / 2;
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillStyle = "#ffe08a"; ctx.font = "bold 15px Georgia, serif";
+  if ("letterSpacing" in ctx) ctx.letterSpacing = "5px";
+  ctx.fillText("OUR SERVICES", areaCx + 2, py + 25);
+  if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
+  ctx.strokeStyle = "rgba(242,198,92,0.6)"; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(areaX + 30, py + 25); ctx.lineTo(areaCx - 98, py + 25); ctx.moveTo(areaCx + 98, py + 25); ctx.lineTo(areaX + areaW - 30, py + 25); ctx.stroke();
+
+  // 6) Services — gold-ringed icon medallions with labels
   const services = [
     ["Website", "web"],
     ["Custom Software", "code"],
@@ -99,46 +166,57 @@ async function downloadGreetingPdf(clientName) {
     ["Automation", "gear"],
     ["AI Video Ads", "spark"],
   ];
-  const serviceStart = 290;
-  const serviceCellWidth = 175;
-  const serviceIconY = 1678;
-  const serviceTextY = 1705;
+  const cellW = areaW / services.length;
+  const iconCy = py + 72;
   services.forEach(([label, type], index) => {
-    const centerX = serviceStart + serviceCellWidth * (index + 0.5);
-    const iconX = centerX - 12;
-    const iconY = serviceIconY;
-    ctx.strokeStyle = "#f2c65c";
-    ctx.fillStyle = "#f2c65c";
-    ctx.lineWidth = 2.2;
+    const cx = areaX + cellW * (index + 0.5);
+    const cy = iconCy;
+    // medallion
+    const med = ctx.createRadialGradient(cx - 8, cy - 10, 2, cx, cy, 32);
+    med.addColorStop(0, "#2a3290"); med.addColorStop(1, "#121847");
+    ctx.beginPath(); ctx.arc(cx, cy, 30, 0, Math.PI * 2); ctx.fillStyle = med; ctx.fill();
+    ctx.beginPath(); ctx.arc(cx, cy, 30, 0, Math.PI * 2); ctx.strokeStyle = goldGrad(cx - 30, cx + 30); ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy, 25, 0, Math.PI * 2); ctx.strokeStyle = "rgba(242,198,92,0.3)"; ctx.lineWidth = 1; ctx.stroke();
+    // icon
+    ctx.strokeStyle = "#ffe08a"; ctx.fillStyle = "#ffe08a"; ctx.lineWidth = 2.2;
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
     if (type === "web") {
-      ctx.strokeRect(iconX + 1, iconY - 10, 22, 15);
-      ctx.beginPath(); ctx.moveTo(iconX - 1, iconY + 8); ctx.lineTo(iconX + 25, iconY + 8); ctx.stroke();
+      ctx.strokeRect(cx - 12, cy - 11, 24, 17);
+      ctx.beginPath(); ctx.moveTo(cx - 14, cy + 11); ctx.lineTo(cx + 14, cy + 11); ctx.moveTo(cx - 12, cy - 5); ctx.lineTo(cx + 12, cy - 5); ctx.stroke();
     } else if (type === "code") {
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.font = "bold 25px monospace";
-      ctx.fillText("{ }", centerX, iconY);
+      ctx.beginPath(); ctx.moveTo(cx - 5, cy - 10); ctx.lineTo(cx - 15, cy); ctx.lineTo(cx - 5, cy + 10);
+      ctx.moveTo(cx + 5, cy - 10); ctx.lineTo(cx + 15, cy); ctx.lineTo(cx + 5, cy + 10);
+      ctx.moveTo(cx + 3, cy - 13); ctx.lineTo(cx - 3, cy + 13); ctx.stroke();
     } else if (type === "mobile") {
-      ctx.strokeRect(iconX + 5, iconY - 13, 14, 27);
-      ctx.beginPath(); ctx.arc(iconX + 12, iconY + 9, 1, 0, Math.PI * 2); ctx.fill();
+      roundRect(cx - 9, cy - 15, 18, 30, 4); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cy + 10, 1.4, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(cx - 3, cy - 10); ctx.lineTo(cx + 3, cy - 10); ctx.stroke();
     } else if (type === "gear") {
-      ctx.beginPath(); ctx.arc(centerX, iconY, 8, 0, Math.PI * 2); ctx.stroke();
-      ctx.beginPath(); ctx.arc(centerX, iconY, 2.5, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.moveTo(centerX, iconY - 13); ctx.lineTo(centerX, iconY - 9); ctx.moveTo(centerX, iconY + 9); ctx.lineTo(centerX, iconY + 13); ctx.moveTo(centerX - 13, iconY); ctx.lineTo(centerX - 9, iconY); ctx.moveTo(centerX + 9, iconY); ctx.lineTo(centerX + 13, iconY); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cy, 8, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cy, 2.6, 0, Math.PI * 2); ctx.fill();
+      for (let a = 0; a < 8; a += 1) {
+        const ang = (a * Math.PI) / 4;
+        ctx.beginPath(); ctx.moveTo(cx + Math.cos(ang) * 10.5, cy + Math.sin(ang) * 10.5); ctx.lineTo(cx + Math.cos(ang) * 14.5, cy + Math.sin(ang) * 14.5); ctx.stroke();
+      }
     } else if (type === "spark") {
-      ctx.beginPath(); ctx.moveTo(centerX, iconY - 14); ctx.lineTo(centerX + 3, iconY - 4); ctx.lineTo(centerX + 13, iconY); ctx.lineTo(centerX + 3, iconY + 4); ctx.lineTo(centerX, iconY + 14); ctx.lineTo(centerX - 3, iconY + 4); ctx.lineTo(centerX - 13, iconY); ctx.lineTo(centerX - 3, iconY - 4); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(cx, cy - 16); ctx.lineTo(cx + 4, cy - 4); ctx.lineTo(cx + 16, cy); ctx.lineTo(cx + 4, cy + 4); ctx.lineTo(cx, cy + 16); ctx.lineTo(cx - 4, cy + 4); ctx.lineTo(cx - 16, cy); ctx.lineTo(cx - 4, cy - 4); ctx.closePath(); ctx.fill();
     }
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillStyle = "#fff4d3";
-    let labelFontSize = 17;
-    ctx.font = `${labelFontSize}px Georgia, serif`;
-    while (ctx.measureText(label).width > serviceCellWidth - 12 && labelFontSize > 14) {
-      labelFontSize -= 1;
-      ctx.font = `${labelFontSize}px Georgia, serif`;
+    // label
+    ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "#fff4d3";
+    let labelSize = 18;
+    ctx.font = `bold ${labelSize}px Georgia, serif`;
+    while (ctx.measureText(label).width > cellW - 14 && labelSize > 13) {
+      labelSize -= 1;
+      ctx.font = `bold ${labelSize}px Georgia, serif`;
     }
-    ctx.fillText(label, centerX, serviceTextY);
+    ctx.fillText(label, cx, py + ph - 19);
   });
+
+  // 7) Tagline beneath the panel
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillStyle = "#f6c453"; ctx.font = "italic 21px Georgia, serif";
+  ctx.fillText("STK Coding ✦ Crafting Digital Excellence ✦ WhatsApp +91 79781 66025", 637, 1712);
+  ctx.restore();
 
   const jpegBlob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.94));
   const imageBytes = new Uint8Array(await jpegBlob.arrayBuffer());
@@ -220,8 +298,8 @@ export default function NewYear({ name = "Valued Client" }) {
 
       <section className={`scene ${night ? "on" : ""} ${offers ? "offers-on" : ""} ${greetingAccepted ? "greeting-accepted" : ""}`}>
         <div className="brand" aria-hidden={offers || greetingAccepted}>
-          <span className="medal"><img src="/stk-coding-icon.png" alt="TS Digital Solution" /></span>
-          <span className="brandName">TS Digital Solution</span>
+          <span className="medal"><img src="/stk-coding-icon.png" alt="STK Coding" /></span>
+          <span className="brandName">STK Coding</span>
         </div>
 
         <header className="hero">
@@ -260,7 +338,7 @@ export default function NewYear({ name = "Valued Client" }) {
               <p className="wishSignoff">Wishing you and your team a bright and prosperous New Year.</p>
             </div>
             <footer className="foot">
-              With warm wishes, TS Digital Solution
+              With warm wishes, STK Coding
               <button
                 type="button"
                 className="acceptGreeting"
@@ -278,7 +356,7 @@ export default function NewYear({ name = "Valued Client" }) {
           <article className="acceptedCard" aria-live="polite">
             <span className="acceptedFlower flowerLeft" aria-hidden="true">✿</span>
             <span className="acceptedFlower flowerRight" aria-hidden="true">✿</span>
-            <img className="acceptedLogo" src="/stk-coading-logo.PNG" alt="TS Digital Solution" />
+            <img className="acceptedLogo" src="/stk-coading-logo.PNG" alt="STK Coding" />
             <p className="acceptedEyebrow">A heartfelt New Year wish</p>
             <div className="acceptedDivider" aria-hidden="true"><span>✦</span></div>
             <h2>Happy New Year</h2>
@@ -288,7 +366,7 @@ export default function NewYear({ name = "Valued Client" }) {
               loyal customers, and many wonderful journeys ahead.
             </p>
             <p className="acceptedThanks">Thank you for being part of our journey. Wishing your team prosperity and success in the year ahead.</p>
-            <p className="acceptedSignature">With warm wishes, TS Digital Solution</p>
+            <p className="acceptedSignature">With warm wishes, STK Coding</p>
             <button type="button" className="downloadGreeting" onClick={() => downloadGreetingPdf(name)}>
               Download greeting card PDF
             </button>

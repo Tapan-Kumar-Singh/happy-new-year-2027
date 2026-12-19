@@ -10,9 +10,36 @@ const display = Fraunces({
 const body = Figtree({ subsets: ["latin"], variable: "--font-body" });
 
 export const metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://happy-new-year-2027-seven.vercel.app"),
   title: "Happy New Year 2027",
   description: "Wishing you a wonderful upcoming New Year 2027 - and a gift for you.",
+  icons: {
+    icon: [{ url: "/stk-coding-icon.png", type: "image/png" }],
+    shortcut: ["/stk-coding-icon.png"],
+    apple: [{ url: "/stk-coding-icon.png", type: "image/png" }],
+  },
+  openGraph: {
+    title: "Happy New Year 2027",
+    description: "Wishing you a wonderful upcoming New Year 2027 - and a gift for you.",
+    url: "/",
+    siteName: "STK Coding",
+    locale: "en_IN",
+    type: "website",
+    images: [
+      {
+        url: "/Client-Celebration.jpg",
+        width: 1536,
+        height: 1024,
+        alt: "Happy New Year 2027 client celebration",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Happy New Year 2027",
+    description: "Wishing you a wonderful upcoming New Year 2027 - and a gift for you.",
+    images: ["/Client-Celebration.jpg"],
+  },
 };
 
 export const viewport = { themeColor: "#02030f", width: "device-width", initialScale: 1 };

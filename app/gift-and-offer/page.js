@@ -1,40 +1,23 @@
-export const metadata = {
-  title: "New Year Offers | TS Digital Solution",
-};
+import { Cinzel } from "next/font/google";
+import OfferShowcase from "../../components/OfferShowcase";
+import "./offers.css";
 
-const offers = [
-  {
-    title: "Website Design",
-    text: "Launch or refresh your business website with a polished, responsive experience.",
-  },
-  {
-    title: "Custom Software",
-    text: "Build practical software workflows tailored to your team's needs.",
-  },
-  {
-    title: "Mobile Apps",
-    text: "Create an easy-to-use mobile presence for customers and operations.",
-  },
-];
+const royal = Cinzel({
+  subsets: ["latin"],
+  variable: "--font-royal",
+  weight: ["500", "600", "700", "900"],
+});
+
+export const metadata = {
+  title: "Royal New Year Offers 2027 | STK Coding",
+  description:
+    "Website design ₹1,999, software development ₹2,999, mobile app development ₹3,999 and service advertisement videos at ₹399 per minute.",
+};
 
 export default function GiftAndOfferPage() {
   return (
-    <main className="offerPage">
-      <section className="offerPageInner">
-        <p className="offerEyebrow">New Year 2027</p>
-        <h1>New Year Offers for Your Business</h1>
-        <p className="offerIntro">
-          Start 2027 with digital solutions designed to help your business grow.
-        </p>
-        <div className="offerGrid">
-          {offers.map((offer) => (
-            <article className="offerPageCard" key={offer.title}>
-              <h2>{offer.title}</h2>
-              <p>{offer.text}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-    </main>
+    <div className={royal.variable}>
+      <OfferShowcase />
+    </div>
   );
 }

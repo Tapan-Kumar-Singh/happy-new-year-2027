@@ -10,7 +10,7 @@ export async function generateMetadata({ params }) {
     title,
     description,
     robots: { index: false },
-    openGraph: { title, description, images: [{ url: "/logo.png", width: 512, height: 512 }] },
+    openGraph: { title, description, images: [{ url: "/stk-coding-icon.png", width: 512, height: 512 }] },
   };
 }
 

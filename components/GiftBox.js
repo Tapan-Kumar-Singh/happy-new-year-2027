@@ -54,7 +54,7 @@ export default function GiftBox({ open, shake }) {
       {/* TS logo medallion on the front of the box */}
       <circle cx="120" cy="172" r="46" fill="url(#gGold)" />
       <circle cx="120" cy="172" r="42" fill="#fff" />
-      <image href="/logo.png" x="78" y="130" width="84" height="84" clipPath="url(#gLogoClip)" preserveAspectRatio="xMidYMid slice" />
+      <image href="/stk-coding-icon.png" x="78" y="130" width="84" height="84" clipPath="url(#gLogoClip)" preserveAspectRatio="xMidYMid slice" />
       <circle cx="120" cy="172" r="42" fill="none" stroke="#c98a14" strokeWidth="1" opacity=".6" />
 
       <g className="lid">

@@ -1,24 +1,15 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Backdrop from "./Backdrop";
 import { BUSINESS, WHATSAPP_MESSAGE } from "../data/config";
 import { makeCode, cleanNumber } from "../lib/wish";
-
-const HISTORY_KEY = "ts-sent-wishes";
 
 export default function SenderHome() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [error, setError] = useState("");
   const [last, setLast] = useState(null);
-  const [history, setHistory] = useState([]);
   const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    try {
-      setHistory(JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"));
-    } catch {}
-  }, []);
 
   const waLink = (number, link, clientName) => {
     const text = WHATSAPP_MESSAGE.replace("{name}", clientName).replace("{link}", link);
@@ -40,9 +31,6 @@ export default function SenderHome() {
     window.open(wa, "_blank", "noopener");
     setLast(entry);
     setCopied(false);
-    const next = [entry, ...history].slice(0, 8);
-    setHistory(next);
-    try { localStorage.setItem(HISTORY_KEY, JSON.stringify(next)); } catch {}
     setName("");
     setPhone("");
   };
@@ -61,7 +49,7 @@ export default function SenderHome() {
 
       <section className="homeScene">
         <div className="homeBrand">
-          <span className="medal"><img src="/logo.png" alt="TS Digital Solution" /></span>
+          <span className="medal"><img src="/stk-coding-icon.png" alt="STK Coding" /></span>
           <p>{BUSINESS.name}</p>
         </div>
 
@@ -105,20 +93,6 @@ export default function SenderHome() {
               <button type="button" onClick={() => copy(last.link)}>{copied ? "Copied!" : "Copy link"}</button>
               <a href={last.link} target="_blank" rel="noopener noreferrer">Preview</a>
             </div>
-          </div>
-        )}
-
-        {history.length > 0 && (
-          <div className="history">
-            <h2>Recently sent</h2>
-            <ul>
-              {history.map((h, i) => (
-                <li key={h.at + "-" + i}>
-                  <span><b>{h.name}</b><small>+{h.number}</small></span>
-                  <a href={h.wa} target="_blank" rel="noopener noreferrer">Resend</a>
-                </li>
-              ))}
-            </ul>
           </div>
         )}
       </section>

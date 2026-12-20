@@ -1,5 +1,6 @@
 import { Fraunces, Figtree } from "next/font/google";
 import Link from "next/link";
+import { Analytics } from "@vercel/analytics/next";
 import { OG_IMAGE_URL, SITE_URL } from "../lib/site";
 import "./globals.css";
 
@@ -67,6 +68,7 @@ export default function RootLayout({ children }) {
             <span>Explore Newyear offer</span>
           </Link>
         </footer>
+        <Analytics />
       </body>
     </html>
   );

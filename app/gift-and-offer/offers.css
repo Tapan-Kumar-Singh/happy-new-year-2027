@@ -2,7 +2,7 @@
 
 .rl {
   --g1: #f6c453; --g2: #ffe9a8; --g3: #b8861b;
-  --royal: var(--font-royal), var(--font-display), Georgia, serif;
+  --royal: var(--font-display), Georgia, serif;
   --serif: var(--font-display), Georgia, serif;
   position: relative; overflow: hidden; isolation: isolate;
   min-height: 100dvh; padding-bottom: 40px;

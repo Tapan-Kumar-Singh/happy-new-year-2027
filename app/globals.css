@@ -1,4 +1,6 @@
 :root {
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: "Trebuchet MS", Arial, sans-serif;
   --night-top: #02030f;
   --night-mid: #0a1236;
   --night-low: #1b2160;

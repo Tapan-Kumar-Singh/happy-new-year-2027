@@ -1,12 +1,5 @@
-import { Cinzel } from "next/font/google";
 import OfferShowcase from "../../components/OfferShowcase";
 import "./offers.css";
-
-const royal = Cinzel({
-  subsets: ["latin"],
-  variable: "--font-royal",
-  weight: ["500", "600", "700", "900"],
-});
 
 export const metadata = {
   title: "Royal New Year Offers 2027 | STK Coding",
@@ -16,7 +9,7 @@ export const metadata = {
 
 export default function GiftAndOfferPage() {
   return (
-    <div className={royal.variable}>
+    <div>
       <OfferShowcase />
     </div>
   );

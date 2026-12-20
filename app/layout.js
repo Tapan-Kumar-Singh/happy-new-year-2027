@@ -1,15 +1,7 @@
-import { Fraunces, Figtree } from "next/font/google";
 import Link from "next/link";
 import { Analytics } from "@vercel/analytics/next";
 import { OG_IMAGE_URL, SITE_URL } from "../lib/site";
 import "./globals.css";
-
-const display = Fraunces({
-  subsets: ["latin"],
-  variable: "--font-display",
-  style: ["normal", "italic"],
-});
-const body = Figtree({ subsets: ["latin"], variable: "--font-body" });
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -50,7 +42,7 @@ export const viewport = { themeColor: "#02030f", width: "device-width", initialS
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html lang="en">
       <body>
         <header className="globalOfferStrip" aria-label="Wish sender offer">
           <p>Create Wish Sender for Your Business <strong>₹499</strong></p>

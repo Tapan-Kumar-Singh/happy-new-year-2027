@@ -225,7 +225,7 @@ h1 { font-family: var(--font-display); font-weight: 600; max-width: 18ch; margin
 .wishes h2 { font-family: var(--font-display); font-size: clamp(1.5rem, 5vw, 2.5rem); line-height: 1.2; color: var(--gold-soft); }
 .wishCopy { max-width: 52ch; margin: 16px auto 0; font-size: clamp(.98rem, 2.5vw, 1.12rem); line-height: 1.7; color: rgba(255,255,255,.9); }
 .wishSignoff { margin-top: 20px; color: var(--gold); font-family: var(--font-display); font-style: italic; line-height: 1.5; }
-.scene.greeting-accepted { justify-content: center; padding-top: 36px; padding-bottom: 36px; }
+.scene.greeting-accepted { justify-content: center; padding-top: 110px; padding-bottom: 36px; }
 .scene.greeting-accepted > .hero,
 .scene.greeting-accepted > .giftWrap { display: none; }
 .acceptedOfferStack {

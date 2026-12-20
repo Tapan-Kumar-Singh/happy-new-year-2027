@@ -353,24 +353,76 @@ export default function NewYear({ name = "Valued Client" }) {
           </>
         )}
         {offers && greetingAccepted && (
-          <article className="acceptedCard" aria-live="polite">
-            <span className="acceptedFlower flowerLeft" aria-hidden="true">✿</span>
-            <span className="acceptedFlower flowerRight" aria-hidden="true">✿</span>
-            <img className="acceptedLogo" src="/stk-coading-logo.PNG" alt="STK Coding" />
-            <p className="acceptedEyebrow">A heartfelt New Year wish</p>
-            <div className="acceptedDivider" aria-hidden="true"><span>✦</span></div>
-            <h2>Happy New Year</h2>
-            <p className="acceptedYear">2027</p>
-            <p className="acceptedMessage">
-              May this New Year bring <strong>{name}</strong> continued growth,
-              loyal customers, and many wonderful journeys ahead.
-            </p>
-            <p className="acceptedThanks">Thank you for being part of our journey. Wishing your team prosperity and success in the year ahead.</p>
-            <p className="acceptedSignature">With warm wishes, STK Coding</p>
-            <button type="button" className="downloadGreeting" onClick={() => downloadGreetingPdf(name)}>
-              Download greeting card PDF
-            </button>
-          </article>
+          <>
+            <div className="acceptedOfferStack">
+              <div className="acceptedOfferIcons" aria-label="Android, iOS, web and video services">
+                <span className="acceptedOfferIcon" title="Android">
+                  <svg viewBox="0 0 48 48" aria-hidden="true">
+                    <path d="M15 18h18a8 8 0 0 1 8 8v13H7V26a8 8 0 0 1 8-8Z" fill="currentColor" />
+                    <circle cx="18" cy="27" r="2" fill="#1a1538" />
+                    <circle cx="30" cy="27" r="2" fill="#1a1538" />
+                    <path d="M16 18 12 10M32 18l4-8M11 29v12M37 29v12" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+                  </svg>
+                  <small>Android</small>
+                </span>
+                <span className="acceptedOfferIcon" title="iOS">
+                  <svg viewBox="0 0 48 48" aria-hidden="true">
+                    <path d="M31 25c0-5 4-7 4-7-2-3-6-4-8-4-4 0-6 2-8 2s-5-2-8-2c-5 1-8 6-8 11 0 9 7 17 11 17 3 0 4-2 7-2s4 2 7 2c4 0 8-6 10-10-7-3-7-7-7-7ZM27 11c2-3 2-7 0-9-3 0-6 2-7 5-1 2-1 5 1 7 2 0 4-1 6-3Z" fill="currentColor" transform="translate(7 3) scale(.82)" />
+                  </svg>
+                  <small>iOS</small>
+                </span>
+                <span className="acceptedOfferIcon" title="Web">
+                  <svg viewBox="0 0 48 48" aria-hidden="true">
+                    <circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" strokeWidth="3" />
+                    <path d="M6 24h36M24 6c5 5 7 11 7 18s-2 13-7 18M24 6c-5 5-7 11-7 18s2 13 7 18" fill="none" stroke="currentColor" strokeWidth="3" />
+                  </svg>
+                  <small>Web</small>
+                </span>
+                <span className="acceptedOfferIcon" title="Video">
+                  <svg viewBox="0 0 48 48" aria-hidden="true">
+                    <rect x="5" y="11" width="28" height="26" rx="5" fill="none" stroke="currentColor" strokeWidth="3" />
+                    <path d="m33 20 10-6v20l-10-6Z" fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" />
+                    <path d="m17 19 9 5-9 5Z" fill="currentColor" />
+                  </svg>
+                  <small>Video</small>
+                </span>
+              </div>
+              <div className="acceptedOfferTicker" aria-label="Current STK Coding offers">
+                <div className="acceptedOfferTrack">
+                  {[0, 1].map((copy) => (
+                    <div className="acceptedOfferGroup" aria-hidden={copy === 1 ? "true" : undefined} key={copy}>
+                      <span>Website Design <strong>₹1,999</strong></span>
+                      <b>✦</b>
+                      <span>Software Development <strong>₹2,999</strong></span>
+                      <b>✦</b>
+                      <span>Mobile App <strong>₹3,999</strong></span>
+                      <b>✦</b>
+                      <span>AI Video Ads <strong>₹999</strong></span>
+                      <b>✦</b>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <article className="acceptedCard" aria-live="polite">
+              <span className="acceptedFlower flowerLeft" aria-hidden="true">✿</span>
+              <span className="acceptedFlower flowerRight" aria-hidden="true">✿</span>
+              <img className="acceptedLogo" src="/stk-coading-logo.PNG" alt="STK Coding" />
+              <p className="acceptedEyebrow">A heartfelt New Year wish</p>
+              <div className="acceptedDivider" aria-hidden="true"><span>✦</span></div>
+              <h2>Happy New Year</h2>
+              <p className="acceptedYear">2027</p>
+              <p className="acceptedMessage">
+                May this New Year bring <strong>{name}</strong> continued growth,
+                loyal customers, and many wonderful journeys ahead.
+              </p>
+              <p className="acceptedThanks">Thank you for being part of our journey. Wishing your team prosperity and success in the year ahead.</p>
+              <p className="acceptedSignature">With warm wishes, STK Coding</p>
+              <button type="button" className="downloadGreeting" onClick={() => downloadGreetingPdf(name)}>
+                Download greeting card PDF
+              </button>
+            </article>
+          </>
         )}
       </section>
 

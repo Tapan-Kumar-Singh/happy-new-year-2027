@@ -1,4 +1,5 @@
 import NewYear from "../../../components/NewYear";
+import { OG_IMAGE_URL, SITE_URL } from "../../../lib/site";
 import { readCode } from "../../../lib/wish";
 
 export async function generateMetadata({ params }) {
@@ -13,11 +14,14 @@ export async function generateMetadata({ params }) {
     openGraph: {
       title,
       description,
+      url: `${SITE_URL}/w/${encodeURIComponent(code)}`,
       images: [
         {
-          url: "/Client-Celebration.jpg",
-          width: 1536,
-          height: 1024,
+          url: OG_IMAGE_URL,
+          secureUrl: OG_IMAGE_URL,
+          type: "image/jpeg",
+          width: 1200,
+          height: 630,
           alt: "Happy New Year 2027 client celebration",
         },
       ],
@@ -26,7 +30,7 @@ export async function generateMetadata({ params }) {
       card: "summary_large_image",
       title,
       description,
-      images: ["/Client-Celebration.jpg"],
+      images: [OG_IMAGE_URL],
     },
   };
 }

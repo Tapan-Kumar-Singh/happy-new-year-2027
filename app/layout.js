@@ -1,5 +1,6 @@
 import { Fraunces, Figtree } from "next/font/google";
 import Link from "next/link";
+import { OG_IMAGE_URL, SITE_URL } from "../lib/site";
 import "./globals.css";
 
 const display = Fraunces({
@@ -10,7 +11,7 @@ const display = Fraunces({
 const body = Figtree({ subsets: ["latin"], variable: "--font-body" });
 
 export const metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://happy-new-year-2027-seven.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   title: "Happy New Year 2027",
   description: "Wishing you a wonderful upcoming New Year 2027 - and a gift for you.",
   icons: {
@@ -27,9 +28,11 @@ export const metadata = {
     type: "website",
     images: [
       {
-        url: "/Client-Celebration.jpg",
-        width: 1536,
-        height: 1024,
+        url: OG_IMAGE_URL,
+        secureUrl: OG_IMAGE_URL,
+        type: "image/jpeg",
+        width: 1200,
+        height: 630,
         alt: "Happy New Year 2027 client celebration",
       },
     ],
@@ -38,7 +41,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Happy New Year 2027",
     description: "Wishing you a wonderful upcoming New Year 2027 - and a gift for you.",
-    images: ["/Client-Celebration.jpg"],
+    images: [OG_IMAGE_URL],
   },
 };
 

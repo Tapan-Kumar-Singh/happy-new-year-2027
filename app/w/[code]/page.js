@@ -6,7 +6,7 @@ export async function generateMetadata({ params }) {
   const { code } = await params;
   const name = readCode(code);
   const title = name ? `Happy New Year 2027, ${name}! 🎁` : "Happy New Year 2027 🎁";
-  const description = "A special New Year gift from STK Coding is waiting for you. Tap to open.";
+  const description = "A special New Year greeting from STK Coding is waiting for you. Tap to open.";
   return {
     title,
     description,

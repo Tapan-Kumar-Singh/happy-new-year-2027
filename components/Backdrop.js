@@ -7,7 +7,7 @@ export default function Backdrop() {
 
   useEffect(() => {
     const r = Math.random;
-    const colors = ["#2f7bff", "#ff8a1f", "#f6c453", "#ffffff", "#4fd1ff"];
+    const colors = ["#d4af37", "#d4af37", "#f6c453", "#ffffff", "#ffffff"];
     setD({
       stars: Array.from({ length: 90 }, () => ({ x: r() * 100, y: r() * 100, s: 1 + r() * 2.4, d: r() * 4, t: 2 + r() * 3 })),
       bokeh: Array.from({ length: 16 }, (_, i) => ({

@@ -38,7 +38,7 @@ export const metadata = {
   },
 };
 
-export const viewport = { themeColor: "#02030f", width: "device-width", initialScale: 1 };
+export const viewport = { themeColor: "#040403", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }) {
   return (

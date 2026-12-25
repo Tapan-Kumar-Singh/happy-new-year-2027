@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Backdrop from "./Backdrop";
 import { BUSINESS, WHATSAPP_MESSAGE } from "../data/config";
 import { makeCode, cleanNumber } from "../lib/wish";
@@ -10,6 +10,27 @@ export default function SenderHome() {
   const [error, setError] = useState("");
   const [last, setLast] = useState(null);
   const [copied, setCopied] = useState(false);
+
+  const [canPick, setCanPick] = useState(false);
+
+  // The contact picker exists only in some mobile browsers (mainly Chrome on Android).
+  useEffect(() => {
+    setCanPick("contacts" in navigator && "ContactsManager" in window);
+  }, []);
+
+  const pickContact = async () => {
+    try {
+      const [contact] = await navigator.contacts.select(["name", "tel"], { multiple: false });
+      if (!contact) return;
+      setName((contact.name?.[0] || "").slice(0, 40));
+      const number = cleanNumber(contact.tel?.[0] || "", BUSINESS.defaultCountryCode);
+      const cc = BUSINESS.defaultCountryCode;
+      setPhone(number.length === cc.length + 10 && number.startsWith(cc) ? number.slice(cc.length) : number);
+      setError("");
+    } catch {
+      setError("Couldn't open contacts. Please type the details instead.");
+    }
+  };
 
   const waLink = (number, link, clientName) => {
     const text = WHATSAPP_MESSAGE.replace("{name}", clientName).replace("{link}", link);
@@ -62,6 +83,12 @@ export default function SenderHome() {
         <form className="sendCard" onSubmit={send} noValidate>
           <span className="cardCorner tl" aria-hidden="true">✦</span>
           <span className="cardCorner tr" aria-hidden="true">✦</span>
+
+          {canPick && (
+            <button type="button" className="pickBtn" onClick={pickContact}>
+              Choose from contacts
+            </button>
+          )}
 
           <label className="field">
             <span>Client name</span>

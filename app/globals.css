@@ -801,3 +801,6 @@ body { margin: 0; }
   .field input { font-size: 16px; padding: 11px 13px; } /* 16px stops iPhone zoom */
   .sentBox p { font-size: .84rem; }
 }
+
+.pickBtn { font: inherit; font-size: .88rem; font-weight: 700; padding: 11px 18px; border-radius: 999px; border: 1px solid #d4af37; background: transparent; color: #f3dc9a; cursor: pointer; }
+.pickBtn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }

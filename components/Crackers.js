@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 
-const COLORS = ["#f6c453", "#e0245e", "#4fd1ff", "#8cff98", "#ffffff", "#b784ff", "#ff8a3d"];
+const COLORS = ["#f6c453", "#d4af37", "#ffffff", "#f3dc9a", "#ffffff", "#ffffff", "#d4af37"];
 const pick = () => COLORS[(Math.random() * COLORS.length) | 0];
 
 // Confetti + sparks shooting up out of the gift box

@@ -9,14 +9,14 @@ export default function GiftBox({ open, shake }) {
     >
       <defs>
         <linearGradient id="gBody" x1="0" x2="1">
-          <stop offset="0" stopColor="#b8134a" />
-          <stop offset=".5" stopColor="#e0245e" />
-          <stop offset="1" stopColor="#9d0e3b" />
+          <stop offset="0" stopColor="#0b0b0a" />
+          <stop offset=".5" stopColor="#24221c" />
+          <stop offset="1" stopColor="#050505" />
         </linearGradient>
         <linearGradient id="gLid" x1="0" x2="1">
-          <stop offset="0" stopColor="#e8336a" />
-          <stop offset=".5" stopColor="#f6507f" />
-          <stop offset="1" stopColor="#cf1c57" />
+          <stop offset="0" stopColor="#1b1a16" />
+          <stop offset=".5" stopColor="#37332a" />
+          <stop offset="1" stopColor="#11100d" />
         </linearGradient>
         <linearGradient id="gRibbon" x1="0" x2="1">
           <stop offset="0" stopColor="#e8b13a" />
@@ -40,25 +40,25 @@ export default function GiftBox({ open, shake }) {
         </radialGradient>
       </defs>
 
-      <ellipse cx="120" cy="228" rx="90" ry="9" fill="#000" opacity=".35" />
+      <ellipse cx="120" cy="228" rx="90" ry="9" fill="#000000" opacity=".35" />
 
       <g className="beam">
         <polygon points="120,112 -60,-220 300,-220" fill="url(#gBeam)" />
       </g>
 
-      <rect x="42" y="112" width="156" height="110" rx="6" fill="url(#gBody)" />
-      <rect x="46" y="112" width="148" height="10" fill="#4d0820" />
+      <rect x="42" y="112" width="156" height="110" rx="6" fill="url(#gBody)" stroke="#d4af37" />
+      <rect x="46" y="112" width="148" height="10" fill="#121211" />
       <ellipse className="glow" cx="120" cy="114" rx="86" ry="22" fill="url(#gGlow)" />
       <rect x="106" y="122" width="28" height="100" fill="url(#gRibbon)" />
 
       {/* TS logo medallion on the front of the box */}
       <circle cx="120" cy="172" r="46" fill="url(#gGold)" />
-      <circle cx="120" cy="172" r="42" fill="#fff" />
+      <circle cx="120" cy="172" r="42" fill="#ffffff" />
       <image href="/stk-coding-icon.png" x="78" y="130" width="84" height="84" clipPath="url(#gLogoClip)" preserveAspectRatio="xMidYMid slice" />
       <circle cx="120" cy="172" r="42" fill="none" stroke="#c98a14" strokeWidth="1" opacity=".6" />
 
       <g className="lid">
-        <rect x="32" y="84" width="176" height="34" rx="7" fill="url(#gLid)" />
+        <rect x="32" y="84" width="176" height="34" rx="7" fill="url(#gLid)" stroke="#d4af37" />
         <rect x="106" y="84" width="28" height="34" fill="url(#gRibbon)" />
         <path d="M120 82 C 62 12, 26 72, 120 82 Z" fill="url(#gRibbon)" stroke="#c98a14" strokeWidth="2" />
         <path d="M120 82 C 178 12, 214 72, 120 82 Z" fill="url(#gRibbon)" stroke="#c98a14" strokeWidth="2" />

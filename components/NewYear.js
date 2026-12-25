@@ -32,7 +32,7 @@ async function downloadGreetingPdf(clientName) {
     }
   }
   flowerContext.putImageData(flowerPixels, 0, 0);
-  ctx.fillStyle = "#090d2a";
+  ctx.fillStyle = "#0b0b0a";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.strokeStyle = "#f2c65c";
   ctx.lineWidth = 8;
@@ -68,7 +68,7 @@ async function downloadGreetingPdf(clientName) {
   ctx.font = "30px Georgia, serif";
   ctx.fillText("May this New Year bring your business continued growth,", 637, 1225);
   ctx.fillText("loyal customers, and many wonderful journeys ahead.", 637, 1273);
-  ctx.fillStyle = "#d7d9e5";
+  ctx.fillStyle = "#ffffff";
   ctx.font = "25px Georgia, serif";
   ctx.fillText("Thank you for being part of our journey. Wishing your team", 637, 1340);
   ctx.fillText("prosperity and success in the year ahead.", 637, 1382);
@@ -108,13 +108,13 @@ async function downloadGreetingPdf(clientName) {
     ctx.beginPath(); ctx.moveTo(x0, dividerY); ctx.lineTo(x1, dividerY); ctx.stroke();
   });
   ctx.fillStyle = "#f6c453"; diamond(637, dividerY, 11); ctx.fill();
-  ctx.fillStyle = "#090d2a"; diamond(637, dividerY, 5); ctx.fill();
+  ctx.fillStyle = "#0b0b0a"; diamond(637, dividerY, 5); ctx.fill();
   ctx.fillStyle = "#ffe9a8"; diamond(590, dividerY, 4); ctx.fill(); diamond(684, dividerY, 4); ctx.fill();
 
   // 2) Main panel
   const px = 100, py = 1544, pw = 1075, ph = 142;
   const panelFill = ctx.createLinearGradient(0, py, 0, py + ph);
-  panelFill.addColorStop(0, "#1b2260"); panelFill.addColorStop(1, "#0b0f33");
+  panelFill.addColorStop(0, "#1b1b1a"); panelFill.addColorStop(1, "#0d0d0c");
   ctx.shadowColor = "rgba(0,0,0,0.55)"; ctx.shadowBlur = 24; ctx.shadowOffsetY = 8;
   roundRect(px, py, pw, ph, 20); ctx.fillStyle = panelFill; ctx.fill();
   ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
@@ -126,7 +126,7 @@ async function downloadGreetingPdf(clientName) {
   // jewels on the four corners
   ctx.fillStyle = "#ffe9a8";
   [[px, py], [px + pw, py], [px, py + ph], [px + pw, py + ph]].forEach(([x, y]) => { diamond(x, y, 8); ctx.fill(); });
-  ctx.fillStyle = "#090d2a";
+  ctx.fillStyle = "#0b0b0a";
   [[px, py], [px + pw, py], [px, py + ph], [px + pw, py + ph]].forEach(([x, y]) => { diamond(x, y, 3); ctx.fill(); });
 
   // 3) Logo plaque
@@ -173,7 +173,7 @@ async function downloadGreetingPdf(clientName) {
     const cy = iconCy;
     // medallion
     const med = ctx.createRadialGradient(cx - 8, cy - 10, 2, cx, cy, 32);
-    med.addColorStop(0, "#2a3290"); med.addColorStop(1, "#121847");
+    med.addColorStop(0, "#d4af37"); med.addColorStop(1, "#131312");
     ctx.beginPath(); ctx.arc(cx, cy, 30, 0, Math.PI * 2); ctx.fillStyle = med; ctx.fill();
     ctx.beginPath(); ctx.arc(cx, cy, 30, 0, Math.PI * 2); ctx.strokeStyle = goldGrad(cx - 30, cx + 30); ctx.lineWidth = 2.5; ctx.stroke();
     ctx.beginPath(); ctx.arc(cx, cy, 25, 0, Math.PI * 2); ctx.strokeStyle = "rgba(242,198,92,0.3)"; ctx.lineWidth = 1; ctx.stroke();
@@ -359,8 +359,8 @@ export default function NewYear({ name = "Valued Client" }) {
                 <span className="acceptedOfferIcon" title="Android">
                   <svg viewBox="0 0 48 48" aria-hidden="true">
                     <path d="M15 18h18a8 8 0 0 1 8 8v13H7V26a8 8 0 0 1 8-8Z" fill="currentColor" />
-                    <circle cx="18" cy="27" r="2" fill="#1a1538" />
-                    <circle cx="30" cy="27" r="2" fill="#1a1538" />
+                    <circle cx="18" cy="27" r="2" fill="#111110" />
+                    <circle cx="30" cy="27" r="2" fill="#111110" />
                     <path d="M16 18 12 10M32 18l4-8M11 29v12M37 29v12" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
                   </svg>
                   <small>Android</small>

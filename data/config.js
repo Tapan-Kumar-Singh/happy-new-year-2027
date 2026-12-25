@@ -6,10 +6,14 @@ export const BUSINESS = {
   defaultCountryCode: "91",
 };
 
-// Message sent on WhatsApp. {name} and {link} are filled in automatically.
-export const WHATSAPP_MESSAGE =
-  "🎉 *Happy New Year 2027, {name}!* 🎁\n\n" +
-  "We have a special New Year greeting card for you. Tap the link below to open it:\n\n" +
-  "{link}\n\n" +
-  "With warm wishes,\n" +
-  "*STK Coding*";
+// Message sent on WhatsApp. {link} becomes the unique link made for each client.
+export const WHATSAPP_MESSAGE = [
+  "ନମସ୍କାର Sir,",
+  "ଏହି New Year 2027 ରେ ଆପଣ ନିଜ Business ନାମରେ ଗ୍ରାହକମାନଙ୍କୁ ଏକ Unique Digital Greeting Page ମାଧ୍ୟମରେ Wish କରିପାରିବେ।",
+  "ଏଥିରେ ଆପଣଙ୍କ Business Name, Logo, Contact Details ଏବଂ Services ରହିବ।",
+  "ଆପଣ ଏହାକୁ WhatsApp ମାଧ୍ୟମରେ ନିଜ Customers ଏବଂ Friends ଙ୍କ ସହ Share କରିପାରିବେ।",
+  "ଆପଣଙ୍କ Business ପାଇଁ ଏକ Customised New Year Greeting Page ମାତ୍ର ₹499 ରେ ।",
+  "Demo:",
+  "{link}",
+  "Interested ଥିଲେ ଜଣାନ୍ତୁ।",
+].join("\n");

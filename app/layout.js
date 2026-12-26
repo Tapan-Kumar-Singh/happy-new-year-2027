@@ -26,7 +26,7 @@ export const metadata = {
         type: "image/jpeg",
         width: 1200,
         height: 630,
-        alt: "Happy New Year 2027 client celebration",
+        alt: "Happy New Year 2027 - View greeting",
       },
     ],
   },

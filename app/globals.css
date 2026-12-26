@@ -804,3 +804,11 @@ body { margin: 0; }
 
 .pickBtn { font: inherit; font-size: .88rem; font-weight: 700; padding: 11px 18px; border-radius: 999px; border: 1px solid #d4af37; background: transparent; color: #f3dc9a; cursor: pointer; }
 .pickBtn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* Country code dropdown */
+.ccPick { position: relative; align-self: stretch; display: flex; align-items: center; flex: none; }
+.ccPick i { white-space: nowrap; }
+.ccPick select { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+.ccPick select option { background: #fff; color: #24180a; }
+.ccPick:focus-within { outline: 2px solid var(--gold); border-radius: 10px; }
+.phoneRow input { flex: 1; min-width: 0; }
